@@ -1560,7 +1560,8 @@ function bench2(x0, k, y, xe) {
 // bán kính lệch tâm theo đơn vị bản vẽ: lớn dần theo F₀ (hay τ₀); tắt lực thì chốt đứng yên ở dưới, đầu thanh đẩy ở giữa (u = 0)
 // mF: độ lớn ngoại lực so với mức lớn nhất (0 → 1); bánh tròn to dần theo lực, lực lớn nhất thì bằng cỡ trong hình mẫu
 const mF = () => Math.min(1, Math.max(0, S.module === 'spring' ? S.sp.F0 : S.pd.tau0 / .1)), mW = () => .86 + .14 * mF();
-const mR = () => 56 + 20 * mF(), mTh = () => motorOn() ? motorTh() : -Math.PI / 2;
+// quãng chạy theo lực: lực lớn nhất thì con trượt chạy tới sát gối đỡ bên phải (còn hở khoảng 8 đơn vị, không chạm), lực nhỏ thì cách xa
+const mR = () => 30 + 81 * mF(), mTh = () => motorOn() ? motorTh() : -Math.PI / 2;
 // động cơ quay đều đĩa, chốt lệch tâm (bán kính r) đẩy con trượt và thanh đẩy đi u = r·cos θ
 // tip: hoành độ đầu thanh đẩy khi u = 0; ay: độ cao trục; w: bề ngang; fy: mặt đặt máy
 function motor2(tip, ay, w, fy) {
