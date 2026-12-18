@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light only">
+<meta name="darkreader-lock">
 <meta name="author" content="Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp">
 <title>Mô phỏng dao động</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +16,8 @@
    LAYOUT (theo góp ý của giáo viên): cột mô hình hẹp bên mép trái; hàng nút thông số nằm ngang, bấm nút mới mở
    thanh trượt; phần còn lại dành cho đồ thị, chọn tối đa 4 đồ thị cùng lúc (điện thoại 2); tất cả gói trong một màn hình, không cuộn trang
    COLOUR and TYPE: nền đêm #04070e; x xanh băng, v xanh lục, a cam san hô, W tím nhạt; Be Vietnam Pro */
-:root{--bg:#04070e;--ink:#e6f1ff;--ink2:#a9bcd3;--ink3:#7a8ea8;--card:rgba(10,19,35,.92);--card2:rgba(120,210,255,.05);--glass2:#0e1a2e;--line:rgba(120,210,255,.18);--line2:rgba(120,210,255,.36);--acc:#38d6ff;--x:#38d6ff;--v:#5dffa8;--a:#cc4a2c;--w:#d9c8ff;--g:#c38bff;--f:#ffd166;--fc:#ff6b9d;--r:14px;--gap:10px;--lw:56vw;--ts:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.6);color-scheme:dark}
-body.proj{--bg:#e6edf5;--ink:#0b1626;--ink2:#2f4157;--ink3:#52637a;--card:#fff;--card2:rgba(10,60,120,.04);--glass2:#fff;--line:rgba(20,40,70,.16);--line2:rgba(20,40,70,.34);--acc:#0a6fb8;--x:#00839c;--v:#0e8a48;--a:#a0360f;--w:#5b3fb3;--g:#7a3fd0;--f:#a86b00;--fc:#c2185b;--ts:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8);color-scheme:light}
+:root{--bg:#04070e;--ink:#e6f1ff;--ink2:#a9bcd3;--ink3:#7a8ea8;--card:rgba(10,19,35,.92);--card2:rgba(120,210,255,.05);--glass2:#0e1a2e;--line:rgba(120,210,255,.18);--line2:rgba(120,210,255,.36);--acc:#38d6ff;--x:#38d6ff;--v:#5dffa8;--a:#cc4a2c;--w:#d9c8ff;--g:#c38bff;--f:#ffd166;--fc:#ff6b9d;--r:14px;--gap:10px;--lw:56vw;--ts:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.6);color-scheme:dark only}html.proj{color-scheme:light only}
+body.proj{--bg:#e6edf5;--ink:#0b1626;--ink2:#2f4157;--ink3:#52637a;--card:#fff;--card2:rgba(10,60,120,.04);--glass2:#fff;--line:rgba(20,40,70,.16);--line2:rgba(20,40,70,.34);--acc:#0a6fb8;--x:#007a91;--v:#0b7d41;--a:#a0360f;--w:#5b3fb3;--g:#7a3fd0;--f:#a86b00;--fc:#c2185b;--ts:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8);color-scheme:light only}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:radial-gradient(80% 70% at 15% 0%,rgba(20,80,125,.32),transparent 62%),var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
@@ -224,7 +226,7 @@ body.proj .views,body.proj .stTop .mini{background:rgba(255,255,255,.88)}
 .vq{position:relative;display:inline-block;line-height:1}.vq svg{position:absolute;left:50%;top:-.3em;width:.86em;height:.43em;transform:translateX(-46%);overflow:visible}.vq path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #vLeg{position:absolute;bottom:10px;right:46px;z-index:2;display:grid;gap:5px 18px;padding:8px 12px 6px;border:1px solid var(--line);border-radius:10px;background:rgba(4,10,20,.5);pointer-events:none;white-space:nowrap;font-size:13px;line-height:1}
 body.proj #vLeg{background:rgba(255,255,255,.8)}#vLeg:empty,#vLeg.h{display:none}body.noebar #vLeg,body.ph #vLeg{right:10px}
-#vLeg>span{display:flex;align-items:center;gap:9px;height:20px;color:var(--ink2)}#vLeg b{min-width:20px;padding-top:3px;color:var(--c);font-size:16px;font-weight:700}#vLeg b sub{font-size:.68em;line-height:0}
+#vLeg>span{display:flex;align-items:center;gap:9px;height:20px;color:var(--ink2)}body:not(.proj) #vLeg b{color:color-mix(in srgb,var(--c) 82%,#fff)}#vLeg b{min-width:20px;padding-top:3px;color:var(--c);font-size:16px;font-weight:700}#vLeg b sub{font-size:.68em;line-height:0}
 #vLeg i{width:38px;height:10px;background:var(--c);clip-path:polygon(0 35%,70% 35%,70% 0,100% 50%,70% 100%,70% 65%,0 65%)}
 #vLeg em{font-style:normal}#vLeg.c em,#vLeg.w em{display:none}#vLeg.c{padding:8px 6px 6px 8px}#vLeg.c i{width:24px}#vLeg.c>span{gap:6px}#vLeg.w{grid-auto-flow:column;padding:3px 12px 1px;bottom:8px}#vLeg.w i{width:30px}#vLeg.r{grid-auto-flow:column;padding:3px 12px 1px;bottom:8px}
 .stTop .mini{background:rgba(4,10,20,.62);border-color:var(--line);width:34px;height:34px}
@@ -265,6 +267,7 @@ body.proj .gt{background:rgba(20,40,70,.09)}
 .gv b{color:var(--ink);font-size:15px;font-weight:600}
 button.rdmore{position:absolute;top:5px;right:8px;z-index:2;display:block;margin:0;padding:3px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink3);font-size:12.5px;cursor:pointer}
 button.rdmore:hover{color:var(--acc);background:var(--card2)}
+@media (min-width:821px){body:not(.ph) #readBox .eqLine{padding-right:124px}}
 /* bảng chi tiết chỉ hiện khi bấm "Xem thêm số đo" (điện thoại: luôn hiện trong cửa sổ Số đo) */
 body:not(.rdmore):not(.ph) #readBox .rd,body:not(.rdmore):not(.ph) #readBox .rhead{display:none!important}
 body.ph button.rdmore{display:none}
@@ -283,6 +286,7 @@ body.rdmore:not(.ph) #readBox .rd{max-height:96px;overflow-y:auto}
 /* vùng đồ thị */
 #graphArea{grid-area:gra;position:relative;display:flex;flex-direction:column;gap:var(--gap);min-height:0;min-width:0}
 #graphPick{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;min-height:54px}
+@media (min-width:821px){body:not(.nog) #graphPick .lab{display:none}body:not(.nog) #graphPick{padding-left:10px}}
 #graphPick .lab{font-size:14px;font-weight:600;white-space:nowrap;margin-right:2px;flex:none}
 #graphPick .lab small{font-weight:400;color:var(--ink3);font-size:12.5px;margin-left:4px}
 /* nút thu gọn hàng chọn đồ thị: thu lại thì chỉ còn một nút tròn nhỏ nổi ở góc dưới bên trái, đồ thị chiếm hết chỗ */
@@ -412,10 +416,12 @@ body.proj .tbtn.p{color:#fff}
 #readBox{grid-row:3;min-height:0}
 @media (max-width:1300px){.brand b{font-size:15.5px;letter-spacing:0}.brand{gap:7px}.brand svg{width:30px;height:30px}}
 @media (max-width:1240px){#topbar .lbl{display:none}}
+@media (max-width:1300px) and (min-width:821px){body:not(.nog) #graphPick{padding-left:8px;gap:5px}body:not(.nog) #gChips{gap:4px}body:not(.nog) .gchip{padding:0 9px 0 6px;gap:5px;font-size:13.5px}body:not(.nog) .gchip .dot{width:15px;height:15px}body:not(.nog) .gsep{margin:0 1px}}
+@media (max-width:1100px) and (min-width:821px){body:not(.nog) .gtog{width:30px;height:30px}body:not(.nog) .gchip{padding:0 7px 0 5px;gap:4px;font-size:13px}body:not(.nog) .gchip .dot{width:14px;height:14px}}
 @media (max-width:1700px) and (min-width:821px){body.mF:not(.nog) #graphPick .lab{display:none}body.mF:not(.nog) #graphPick{padding-left:8px}body.mF:not(.nog) #gChips{gap:4px}body.mF:not(.nog) .gchip{padding:0 9px 0 6px;gap:5px;font-size:13.5px}body.mF:not(.nog) .gchip .dot{width:15px;height:15px}body.mF:not(.nog) .gsep{margin:0 1px}}
 @media (max-width:1100px) and (min-width:821px){#presetSel{width:150px}.pchip{padding:0 11px}#graphPick .lab small{display:none}.brand b{font-size:15px}.gchip{padding:0 10px 0 7px;gap:5px;font-size:13.5px}}
 @media (min-width:821px){#modTabs,#modTabs button{flex:none}}
-@media (max-width:1180px) and (min-width:821px){.brand>div{display:none}#topbar .seg button,#modTabs button{padding:6px 9px}.tl{display:none}.ts{display:inline}}
+@media (max-width:1180px) and (min-width:821px){.brand b{font-size:14px}.brand{gap:6px;margin-right:0}.brand svg{width:26px;height:26px}#topbar .seg button,#modTabs button{padding:6px 9px}.tl{display:none}.ts{display:inline}}
 /* màn hình thấp (laptop nhỏ, điện thoại xoay ngang) */
 @media (max-height:640px) and (min-width:821px){
  :root{--gap:6px}
@@ -2019,9 +2025,9 @@ function resize() {
 }
 roLater(resize).observe(stage);
 // tên tác giả: ưu tiên thanh trên cùng; không đủ chỗ thì chuyển xuống chỗ trống của hàng thông số; vẫn không đủ thì ghi dưới bảng số đo
-function fitCredit() { const ok = c => { const e = c.firstElementChild; if (!c.offsetWidth) return false; for (const [f, two] of [[15, 0], [14, 0], [13, 0], [14, 1], [13, 1], [12, 1], [11, 1]]) { e.style.fontSize = f + 'px'; e.classList.toggle('two', !!two); if (e.offsetWidth <= c.clientWidth - 8) return true; } return false; };   // chữ to nhất còn vừa chỗ (13–15 px); không đủ thì xuống hai dòng
+function fitCredit() { const ok = c => { const e = c.firstElementChild; if (!c.offsetWidth) return false; for (const [f, two] of innerWidth < 1500 || !(document.fullscreenElement || innerHeight >= screen.height - 4) ? [[11, 0], [10.5, 0], [10, 0], [11, 1], [10, 1], [9.5, 1]] : [[15, 0], [14, 0], [13, 0], [14, 1], [13, 1], [12, 1], [11, 1]]) { e.style.fontSize = f + 'px'; e.classList.toggle('two', !!two); if (e.offsetWidth <= c.clientWidth - 8) return true; } return false; };   // chữ to nhất còn vừa chỗ (13–15 px); không đủ thì xuống hai dòng
   const a = $('#credit'), b = $('#credit2'), A = ok(a), B = !A && ok(b); a.classList.toggle('off', !A); b.classList.toggle('off', !B); $('#credit3').classList.toggle('on', !A && !B); }
-{ const ro = roLater(fitCredit); ['#topbar', '#parBar', '#chips'].forEach(q => ro.observe($(q))); }
+{ const ro = roLater(fitCredit); ['#topbar', '#parBar', '#chips'].forEach(q => ro.observe($(q))); document.fonts?.ready.then(fitCredit); document.addEventListener('fullscreenchange', () => setTimeout(fitCredit, 120)); document.fonts?.addEventListener?.('loadingdone', fitCredit); }
 addEventListener('resize', () => { applyLW(); placeTheoryWin(); closePop(); setLayerPop(false); hideTip(); if (tourI >= 0) place(tst(TOUR[tourI])); });
 // ba trạng thái: 'both' hai bên, 'M' chỉ mô hình, 'G' chỉ đồ thị
 function setPane(p) {
@@ -2094,7 +2100,7 @@ function niceMax(v) { if (!(v > 0) || !isFinite(v)) return 1; const e = 10 ** Ma
 function niceStep(range, target) { const raw = range / target, e = 10 ** Math.floor(Math.log10(raw)), m = raw / e; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * e; }
 const fa = v => String(+v.toPrecision(3)).replace('-', '−').replace('.', ',');
 let gx = null, GW = 0, GH = 0;
-function txt(s, x, y, col, al = 'left', size = 12, w = 400, g = gx) { g.save(); g.fillStyle = col; g.font = `${w} ${size}px "Be Vietnam Pro",system-ui,sans-serif`; g.textAlign = al; g.shadowColor = C.sh; g.shadowBlur = 4; g.fillText(s, x, y); g.restore(); }
+function txt(s, x, y, col, al = 'left', size = 12, w = 400, g = gx) { if (g === gx && size >= 10.5 && size < 12) { size = 12; w = Math.max(w, 500); }   /* chỉ số trên trục; chỉ số dưới nhỏ (đ, t) giữ nguyên */ g.save(); g.fillStyle = col; g.font = `${w} ${size}px "Be Vietnam Pro",system-ui,sans-serif`; g.textAlign = al; g.shadowColor = C.sh; g.shadowBlur = g === gx ? 0 : 4; g.fillText(s, x, y); g.restore(); }
 // lề chung cho mọi đồ thị theo thời gian: hai khung xếp chồng có trục t thẳng hàng
 const GL = 66, GR = 16, GT = 10, GBM = 22;
 
@@ -2825,7 +2831,7 @@ function setMode(m) { if (m === S.mode) return; const t = m === 'free' ? S.freeT
 function setOri(o) { if (S.module !== 'spring') return; S.ori[S.topic] = o; setTopic(S.topic); }
 function setPredict(v) { S.predict = v; document.body.classList.toggle('predict', v); const i = $('#layerList input[data-layer=predict]'); if (i) i.checked = v; if (v) S.hx = null; }
 function setProj(v) {
-  S.proj = v; document.body.classList.toggle('proj', v); $('#btnProj').classList.toggle('on', v);
+  S.proj = v; document.body.classList.toggle('proj', v); document.documentElement.classList.toggle('proj', v); $('#btnProj').classList.toggle('on', v);
   const P = v ? PAL.proj : PAL.dark; scene.background.set(P.bg); scene.fog.color.set(P.bg); scene.fog.density = v ? .045 : .03;
   floorMat.color.set(P.floor); floorMat.metalness = v ? 0 : .35; floorMat.roughness = v ? .95 : .62; hemi.groundColor.set(v ? 0xb7c3cf : 0x0a0d14);
   rimC.intensity = v ? 5 : 22; rimV.intensity = v ? 4 : 16;
