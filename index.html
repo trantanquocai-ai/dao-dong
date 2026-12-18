@@ -1192,7 +1192,7 @@ function mkMotor() {
   const eye = (p, r) => { alongZ(r, 24, st, 0, 0, 0, p); alongZ(r * .68, 28, go, 0, 0, 0, p); alongZ(r * .5, 34, lt, 0, 0, 0, p); };
   const con = new THREE.Group(), e1 = new THREE.Group(), e2 = new THREE.Group(), web = add(box(1, 36, 18, .4), st, 0, 0, 0, con), gr = add(new THREE.BoxGeometry(1, 16, 20), dk, 0, 0, 0, con); K.add(con); con.add(e1, e2); eye(e1, 33); eye(e2, 29);
   // r: bán kính lệch tâm, th: góc quay của đĩa
-  G.set = (r, th) => { const u = r * Math.cos(th), U = u / MZ, R = r / MZ, c = X(743) + U, px = X(265) + U, py = R * Math.sin(th), L = Math.hypot(c - px, py); disc.rotation.z = th; sl.position.x = c; rod.position.x = U - 260;
+  G.set = (r, th) => { const u = r * Math.cos(th), U = u / MZ, R = r / MZ, c = X(743) + U, px = X(265) + U, py = R * Math.sin(th), L = Math.hypot(c - px, py); disc.rotation.z = th; const ws = mW(); disc.scale.set(ws, ws, 1); sl.position.x = c; rod.position.x = U - 260;
     con.position.set(px, py, 108); con.rotation.z = Math.atan2(-py, c - px); e2.position.x = L; web.scale.x = L - 40; gr.scale.x = L - 110; web.position.x = gr.position.x = L / 2; return u; };
   G.post = () => { add(cyl(17, 458), lt, X(53), Y(344), 0); add(box(118, 34, 70), st, X(87), Y(531), 0); };   // cọc đứng và kẹp
   return G;
@@ -1558,7 +1558,9 @@ function bench2(x0, k, y, xe) {
   g.restore();
 }
 // bán kính lệch tâm theo đơn vị bản vẽ: lớn dần theo F₀ (hay τ₀); tắt lực thì chốt đứng yên ở dưới, đầu thanh đẩy ở giữa (u = 0)
-const mR = () => 56 + 20 * Math.min(1, S.module === 'spring' ? S.sp.F0 : S.pd.tau0 / .1), mTh = () => motorOn() ? motorTh() : -Math.PI / 2;
+// mF: độ lớn ngoại lực so với mức lớn nhất (0 → 1); bánh tròn to dần theo lực, lực lớn nhất thì bằng cỡ trong hình mẫu
+const mF = () => Math.min(1, Math.max(0, S.module === 'spring' ? S.sp.F0 : S.pd.tau0 / .1)), mW = () => .86 + .14 * mF();
+const mR = () => 56 + 20 * mF(), mTh = () => motorOn() ? motorTh() : -Math.PI / 2;
 // động cơ quay đều đĩa, chốt lệch tâm (bán kính r) đẩy con trượt và thanh đẩy đi u = r·cos θ
 // tip: hoành độ đầu thanh đẩy khi u = 0; ay: độ cao trục; w: bề ngang; fy: mặt đặt máy
 function motor2(tip, ay, w, fy) {
@@ -1576,7 +1578,7 @@ function motor2(tip, ay, w, fy) {
   const bush = (x, y, a, b) => rr(x, y, a, b, Math.min(a, b) * .38, mLin(0, y, 0, y + b, ['#a98343', '#e6c687', '#c9a15a', '#8f6c33']));
   g.save(); g.translate(tip - 1305 * k, ay - 383 * k); g.scale(k, k); g.lineJoin = 'round';
   // bóng đổ trên mặt bàn, mép phải đế và dưới đĩa
-  g.fillStyle = L ? 'rgba(30,45,70,.25)' : 'rgba(8,16,28,.35)'; g.beginPath(); g.moveTo(998, F); g.lineTo(1038, bt - 29); g.lineTo(1066, bt); g.lineTo(1030, F); g.fill(); g.beginPath(); g.ellipse(275, F + 4, 100, 13, 0, 0, TAU); g.fill();
+  g.fillStyle = L ? 'rgba(30,45,70,.25)' : 'rgba(8,16,28,.35)'; g.beginPath(); g.moveTo(998, F); g.lineTo(1038, bt - 29); g.lineTo(1066, bt); g.lineTo(1030, F); g.fill(); g.beginPath(); g.ellipse(275, F + 4, 100 * mW(), 13, 0, 0, TAU); g.fill();
   // đế
   poly([[76, bt], [106, bt - 29], [1038, bt - 29], [998, bt]], mLin(0, bt - 29, 0, bt, ['#b4bbc1', '#d3d8dc'])); poly([[998, bt], [1038, bt - 29], [1038, F - 33], [998, F]], mLin(998, 0, 1038, 0, ['#969ea6', '#808890']));
   poly([[76, bt], [998, bt], [998, F], [76, F]], mLin(76, 0, 998, 0, ['#b9c0c6', '#ccd2d6', '#b5bcc2', '#d9dee1', '#bcc3c9', '#b0b7bd']));
@@ -1593,10 +1595,12 @@ function motor2(tip, ay, w, fy) {
   bar(444, 940, 452, 21);
   if (fine) { poly([[426, bt - 40], [442, bt - 46], [442, bt - 14], [468, bt - 14], [468, bt - 3], [426, bt - 3]], mLin(426, 0, 468, 0, ['#c6ccd1', '#a3abb2'])); ell(434, bt - 28, 4, 6, '#5d666f', lw * .6); rr(445, bt - 22, 15, 9, 3, '#cdd3d7', lw * .7); }
   // đĩa quay: vành dày, mặt đĩa tiện tròn, ba lỗ, ổ trục có phe cài
+  { const ws = mW(); g.save(); g.translate(265, 383); g.scale(ws, ws); g.translate(-265, -383);   // đĩa quay phóng theo lực
   circ(269, 380, 138, '#8a929a'); circ(265, 383, 137, mLin(170, 270, 360, 500, ['#d6dbde', '#b0b7bd', '#c9cfd3', '#9ea6ad'])); circ(265, 383, 117, '#929aa1'); circ(266, 384, 110, brush(266, 384, '#c3c9ce', '#e6eaec'), lw * .8);
   for (let i = 1; i < 4; i++) { const a = -th + i * Math.PI / 2, x = 265 + 75 * Math.cos(a), y = 383 + 75 * Math.sin(a); circ(x, y, 21, '#5d666e'); g.fillStyle = '#7d868e'; g.beginPath(); g.arc(x, y, 19, -.6, 2.3); g.arc(x - 6, y - 6, 18, 1.9, -.2, true); g.closePath(); g.fill(); }
   circ(265, 383, 43, mLin(235, 350, 295, 416, ['#e3e7e9', '#b0b7bd'])); circ(265, 383, 32, '#59626b'); circ(265, 383, 26, '#aab1b8', lw * .6); circ(265, 383, 20, mLin(250, 368, 280, 398, ['#eef1f3', '#b0b7bd']), lw * .8); circ(265, 383, 4, '#59626b', lw * .6);
   if (fine) { g.save(); g.translate(265, 383); g.rotate(-th + .6); [-1, 1].forEach(q => circ(q * 11, -25, 4, '#d9dee1', lw * .6)); g.restore(); }
+  g.restore(); }
   // thanh đẩy phía trong, con trượt ôm hai thanh dẫn
   const c = 743 + U; bar(c + 55, 945, 383, 34);
   [291, 452].forEach(y => { bush(c - 41, y - 18, 14, 36); bush(c + 44, y - 18, 15, 36); });
